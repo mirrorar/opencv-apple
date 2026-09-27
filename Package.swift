@@ -13,8 +13,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "opencv2",
-            url: "https://github.com/mirrorar/opencv-apple/releases/download/4.3.0/opencv2.xcframework.zip",
-            checksum: "051744e74227bf4e2f1423a8143812e5a1624facdb37993d2a444aeb4198ce09"
+            url: "https://github.com/mirrorar/opencv-apple/releases/download/4.3.0-mirrorar.1/opencv2.xcframework.zip",
+            checksum: "6b8c0026921b5cfd1cc9e295c7b2350a4d31eaf4a6dacd15294ec34fbca3903c"
         )
     ]
 )

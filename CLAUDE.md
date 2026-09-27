@@ -24,14 +24,14 @@ This is a **Swift Package Manager binary distribution package**. It contains no 
 ## Code conventions
 
 - `Package.swift` is the entire codebase. Keep it minimal; do not add source targets.
-- Version tags follow the upstream OpenCV version exactly (e.g., `4.3.0`). Do not invent version numbers.
+- Version tags follow the upstream OpenCV version (e.g., `4.3.0`). A repackaging of the same upstream build takes a `-mirrorar.N` suffix (`4.3.0-mirrorar.1`), because a published asset is never replaced. Do not invent upstream version numbers.
 - When updating the xcframework artifact, the `checksum` field in `Package.swift` **must** be recomputed with `swift package compute-checksum <path-to.zip>` and updated atomically with the URL.
 - `platforms` in `Package.swift` must be updated if new slices (macOS, visionOS, tvOS) are added to the xcframework.
 
 ## Gotchas
 
 - **Checksum mismatch = broken package for all consumers.** If the zip at the URL and the checksum in `Package.swift` diverge (e.g., the release asset was replaced), SPM will refuse to resolve the package for everyone. Never replace a release asset in-place; create a new release instead.
-- **Apple Silicon simulator runs via Rosetta.** The xcframework currently ships `x86_64-iphonesimulator` only. On Apple Silicon Macs, Xcode runs the simulator slice under Rosetta. This is functional but adds a layer of translation. A native `arm64-iphonesimulator` slice would eliminate this.
+- **The arm64 simulator slice is a retagged device slice** (since `4.3.0-mirrorar.1`), built by `scripts/arm64-to-sim.py` — see README. OpenCV 4.3.0 cannot be built for arm64-simulator from source without patching its toolchain.
 - **No source in this repo.** Do not create Swift source files here. The library surface is entirely OpenCV's C++/ObjC API exposed by the xcframework itself.
 - **`Package.swift` swift-tools-version must stay ≥ 5.3** for binary target support. Do not downgrade it.
 
